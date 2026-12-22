@@ -56,8 +56,8 @@ All local application data is stored under:
 | `google-client.bin` | You import a custom Google Desktop JSON | Windows DPAPI `CurrentUser` | Custom OAuth desktop client configuration (never silently falls back to legacy 0.28 `Personal\google-client.bin`). |
 | `google-refresh.bin` | You choose **Remember on this PC** for Gmail sign-in | Windows DPAPI `CurrentUser` | OAuth refresh token for automatic re-authentication. |
 | `gmail-scan.bin` | Legacy single-file scan metadata (if present) | Windows DPAPI `CurrentUser` | Encrypted repeat-scan state. |
-| `gmail-cache\<sha256>.bin` | You enable **Save results for faster scans** during Gmail scan | Windows DPAPI `CurrentUser` | Encrypted per-mailbox scan clues & history ID (up to 16 mailboxes × 4 MiB). No raw subjects or bodies. |
-| `gmail-deep\<sha256>.bin` | You enable **Save encrypted progress on this PC** in Exhaustive Gmail mode | Windows DPAPI `CurrentUser` | Encrypted resumable scan checkpoint (up to 16 mailboxes × 16 MiB). |
+| `gmail-cache\<sha256>.bin` | You enable **Save results for faster scans** during Gmail scan | Windows DPAPI `CurrentUser` | Encrypted per-mailbox scan clues & history ID (up to 16 mailboxes Г— 4 MiB). No raw subjects or bodies. |
+| `gmail-deep\<sha256>.bin` | You enable **Save encrypted progress on this PC** in Exhaustive Gmail mode | Windows DPAPI `CurrentUser` | Encrypted resumable scan checkpoint (up to 16 mailboxes Г— 16 MiB). |
 | `unsubscribe-history.v1.dpapi` | You confirm one-click unsubscribe actions | Windows DPAPI `CurrentUser` | Local record of accepted unsubscribe requests per mailbox (HMAC-keyed). |
 | `web-<pid>\` | Every app launch | Temporary InPrivate WebView2 data | Automatically deleted on exit; stale folders from abrupt termination are swept on next startup. |
 | `app.lock` | Every app launch | Empty single-instance lock file | Prevents concurrent writes to the same profile. |
@@ -69,13 +69,18 @@ All local application data is stored under:
 ## 4. How to Delete Local Data & Revoke Access
 
 1. **In Vestige UI:**
-   - **Vault:** Click the bottom-left vault status button → **Delete saved copy** → **Delete permanently**.
-   - **Gmail sign-in:** Open **Settings → Gmail → Disconnect Gmail** (deletes local refresh token and clears RAM session).
-   - **Gmail scan cache / progress:** Open **Settings → Gmail → Delete saved scan**.
-   - **Custom Google JSON:** Open **Settings → Gmail → Manage Google setup → Forget setup**.
-   - **Unsubscribe history:** Open **Settings → Vault & history → Clear unsubscribe history** (clears history for the last scanned mailbox without resubscribing you).
+   - **Vault:** Click the bottom-left vault status button в†’ **Delete saved copy** в†’ **Delete permanently**.
+   - **Gmail sign-in:** Open **Settings в†’ Gmail в†’ Disconnect Gmail** (deletes local refresh token and clears RAM session).
+   - **Gmail scan cache / progress:** Open **Settings в†’ Gmail в†’ Delete saved scan**.
+   - **Custom Google JSON:** Open **Settings в†’ Gmail в†’ Manage Google setup в†’ Forget setup**.
+   - **Unsubscribe history:** Open **Settings в†’ Vault & history в†’ Clear unsubscribe history** (clears history for the last scanned mailbox without resubscribing you).
 2. **Revoke Google Account permission (recommended when disconnecting Gmail):**
-   - Local disconnect deletes tokens on this PC; to also revoke Google's server-side authorization grant, visit **Google Account → Security → Your connections to third-party apps & services** (`https://myaccount.google.com/connections`) and remove access for the app.
+   - Local disconnect deletes tokens on this PC; to also revoke Google's server-side authorization grant, visit **Google Account в†’ Security в†’ Your connections to third-party apps & services** (`https://myaccount.google.com/connections`) and remove access for the app.
 3. **Full local wipe:**
    - Close Vestige completely and delete the entire `%LOCALAPPDATA%\Vestige\Personal-Rust\` folder.
    - Note: Deleting Vestige data does not delete your original `.mbox` export files, Windows File Explorer recent-file history, or any real online accounts.
+---
+
+## 5. Google API Services User Data Policy (Limited Use)
+
+Vestige Personal's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
